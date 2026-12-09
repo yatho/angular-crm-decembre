@@ -2,21 +2,15 @@
   <p>
     <mat-form-field>
       <mat-label for="login">Username</mat-label>
-      <input matInput id="login" type="text" formControlName="username" />
+      <input crmAutofocus matInput id="login" type="text" formControlName="username" />
     </mat-form-field>
-    @if (
-      (loginForm.controls.username.touched || loginForm.controls.username.dirty) &&
-      loginForm.controls.username.errors
-    ) {
-      <span class="help-block">
-        @if (loginForm.controls.username.errors['required']) {
-          <span> Enter your login </span>
-        }
-        @if (loginForm.controls.username.errors['minlength']) {
-          <span> The login must have a minimum of 3 characters. </span>
-        }
-      </span>
-    }
+    <crm-form-error
+      [field]="loginForm.controls.username"
+      [errorMessages]="{
+        required: 'Enter your login',
+        minlength: 'The login must have a minimum of 3 characters.',
+      }"
+    />
   </p>
 
   <p>
@@ -24,19 +18,10 @@
       <mat-label for="login">Password</mat-label>
       <input matInput id="login" type="text" formControlName="password" />
     </mat-form-field>
-    @if (
-      (loginForm.controls.password.touched || loginForm.controls.password.dirty) &&
-      loginForm.controls.password.errors
-    ) {
-      <span class="help-block">
-        @if (loginForm.controls.password.errors['required']) {
-          <span> Enter your password </span>
-        }
-        @if (loginForm.controls.password.errors['checkPassword']) {
-          <span> The login must have a minimum of 5 characters. </span>
-        }
-      </span>
-    }
+    <crm-form-error
+      [field]="loginForm.controls.password"
+      [errorMessages]="{ checkPassword: 'Enter a password of at least 5 characters' }"
+    />
   </p>
 
   <button matButton="filled" type="submit" [disabled]="loginForm.invalid">log in</button>

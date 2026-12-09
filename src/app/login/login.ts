@@ -10,6 +10,8 @@ import {
 import { MatButton } from '@angular/material/button';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
+import { FormError } from '../form-error/form-error';
+import { Autofocus } from '../shared/autofocus';
 
 function checkPassword(c: AbstractControl): ValidationErrors | null {
   if (c.value.length < 5) {
@@ -20,7 +22,7 @@ function checkPassword(c: AbstractControl): ValidationErrors | null {
   return null;
 }
 @Component({
-  imports: [ReactiveFormsModule, MatFormField, MatInput, MatLabel, MatButton],
+  imports: [ReactiveFormsModule, MatFormField, MatInput, MatLabel, MatButton, FormError, Autofocus],
   selector: 'crm-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',

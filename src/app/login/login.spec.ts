@@ -18,4 +18,9 @@ describe('Login', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should disable login button on creation', () => {
+    const element = fixture.nativeElement;
+    expect(element.querySelector('button').disabled).toBeTruthy();
+  });
 });
