@@ -13,9 +13,6 @@ class Host {}
 
 describe('Autofocus', () => {
   it('should create an instance', async () => {
-    // const directive = new Autofocus();
-    // expect(directive).toBeTruthy();
-
     const fixture = TestBed.createComponent(Host);
     document.body.appendChild(fixture.nativeElement); // focus() only works on elements attached to the document
 

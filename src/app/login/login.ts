@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   AbstractControl,
   FormControl,
@@ -12,6 +12,7 @@ import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { FormError } from '../form-error/form-error';
 import { Autofocus } from '../shared/autofocus';
+import { Authentication } from './authentication';
 
 function checkPassword(c: AbstractControl): ValidationErrors | null {
   if (c.value.length < 5) {
@@ -28,6 +29,8 @@ function checkPassword(c: AbstractControl): ValidationErrors | null {
   templateUrl: './login.html',
 })
 export class Login {
+  private readonly authentService = inject(Authentication);
+
   loginForm = new FormGroup({
     username: new FormControl('', {
       nonNullable: true,
@@ -40,6 +43,10 @@ export class Login {
   });
 
   login() {
+    console.log('submit', this.loginForm.value);
+    const { username, password } = this.loginForm.getRawValue();
+    const res = this.authentService.authentUser(username, password);
+    console.log('authent.authentUser', res);
     console.log(this.loginForm.value);
   }
 }
