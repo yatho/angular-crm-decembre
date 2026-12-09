@@ -7,6 +7,9 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
+import { MatButton } from '@angular/material/button';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
 
 function checkPassword(c: AbstractControl): ValidationErrors | null {
   if (c.value.length < 5) {
@@ -17,7 +20,7 @@ function checkPassword(c: AbstractControl): ValidationErrors | null {
   return null;
 }
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MatFormField, MatInput, MatLabel, MatButton],
   selector: 'crm-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
