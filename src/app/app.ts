@@ -1,19 +1,15 @@
 import { Component, signal } from '@angular/core';
-import { Login } from './login/login';
 import { MatToolbar } from '@angular/material/toolbar';
-import { RouterOutlet } from '@angular/router';
-import { Dummy } from './dummy/dummy';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { MatIcon } from '@angular/material/icon';
+import { PhonePipe } from './common/phone-pipe';
 
 @Component({
-  imports: [Login, RouterOutlet, MatToolbar, Dummy],
+  imports: [RouterOutlet, MatToolbar, MatIcon, RouterLink, RouterLinkActive, PhonePipe],
   selector: 'crm-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
 export class App {
   protected readonly title = signal('angular-crm');
-
-  onDummyClicked(eventVal: string): void {
-    console.log('Dummy clicked', eventVal);
-  }
 }

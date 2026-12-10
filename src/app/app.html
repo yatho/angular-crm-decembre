@@ -1,12 +1,19 @@
 <mat-toolbar>
   <span>{{ title() }}</span>
   <span class="spacer"></span>
-  <span>Right aligned text</span>
+  <span>
+    <a mat-icon-button matTooltip="Home" [routerLink]="'/home'" [routerLinkActive]="'is-active'">
+      <mat-icon>home</mat-icon>
+    </a>
+  </span>
+  <span>
+    <a mat-icon-button matTooltip="Login" routerLink="/login" routerLinkActive="is-active">
+      <mat-icon>person</mat-icon>
+    </a>
+  </span>
 </mat-toolbar>
 <main>
   <router-outlet />
 </main>
 
-<crm-dummy label="Hello Nantes" (clicked)="onDummyClicked($event)" />
-
-<crm-login />
+{{ '0102030405' | phone: 'test' : 'test2' }}

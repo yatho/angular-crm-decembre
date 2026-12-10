@@ -1,28 +1,50 @@
-<form [formGroup]="loginForm" (ngSubmit)="login()">
+<form [formRoot]="loginForm">
   <p>
     <mat-form-field>
-      <mat-label for="login">Username</mat-label>
-      <input crmAutofocus matInput id="login" type="text" formControlName="username" />
+      <mat-label for="username">Username</mat-label>
+      <input
+        crmAutofocus
+        autocomplete="username"
+        matInput
+        id="username"
+        type="text"
+        [formField]="loginForm.email"
+      />
     </mat-form-field>
-    <crm-form-error
-      [field]="loginForm.controls.username"
-      [errorMessages]="{
-        required: 'Enter your login',
-        minlength: 'The login must have a minimum of 3 characters.',
-      }"
-    />
+    @if (loginForm.email().touched()) {
+      @for (error of loginForm.email().errors(); track error.kind) {
+        <mat-error>{{ error.message }}</mat-error>
+      }
+    }
   </p>
 
   <p>
     <mat-form-field>
       <mat-label for="password">Password</mat-label>
-      <input matInput id="password" type="text" formControlName="password" />
+      <input
+        matInput
+        autocomplete="current-password"
+        id="password"
+        type="password"
+        [formField]="loginForm.password"
+      />
     </mat-form-field>
-    <crm-form-error
-      [field]="loginForm.controls.password"
-      [errorMessages]="{ checkPassword: 'Enter a password of at least 5 characters' }"
-    />
+    @if (loginForm.password().touched()) {
+      @for (error of loginForm.password().errors(); track error.kind) {
+        <mat-error>{{ error.message }}</mat-error>
+      }
+    }
   </p>
 
-  <button matButton="filled" type="submit" [disabled]="loginForm.invalid">log in</button>
+  @for (error of loginForm().errors(); track error.kind) {
+    <mat-error>{{ error.message }}</mat-error>
+  }
+
+  <button
+    matButton="filled"
+    type="submit"
+    [disabled]="loginForm().invalid() || loginForm().submitting()"
+  >
+    {{ loginForm().submitting() ? 'Signing in...' : 'Sign in' }}
+  </button>
 </form>

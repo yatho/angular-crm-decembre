@@ -1,52 +1,64 @@
-import { Component, inject } from '@angular/core';
-import {
-  AbstractControl,
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  ValidationErrors,
-  Validators,
-} from '@angular/forms';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { FormError } from '../form-error/form-error';
 import { Autofocus } from '../shared/autofocus';
 import { Authentication } from './authentication';
+import { Router } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { form, FormField, FormRoot, minLength, required, validate } from '@angular/forms/signals';
 
-function checkPassword(c: AbstractControl): ValidationErrors | null {
-  if (c.value.length < 5) {
-    return {
-      checkPassword: 'Error : password is less than 5 characters',
-    };
-  }
-  return null;
-}
+type LoginData = {
+  email: string;
+  password: string;
+};
+
 @Component({
-  imports: [ReactiveFormsModule, MatFormField, MatInput, MatLabel, MatButton, FormError, Autofocus],
+  imports: [MatFormField, MatInput, MatLabel, MatButton, Autofocus, FormField, FormRoot, MatError],
   selector: 'crm-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
 })
 export class Login {
   private readonly authentService = inject(Authentication);
+  private readonly router = inject(Router);
 
-  loginForm = new FormGroup({
-    username: new FormControl('', {
-      nonNullable: true,
-      validators: [Validators.required, Validators.minLength(3)],
-    }),
-    password: new FormControl('', {
-      nonNullable: true,
-      validators: [Validators.required, checkPassword],
-    }),
+  constructor() {
+    this.authentService.disconnect();
+  }
+
+  loginModel = signal<LoginData>({
+    email: '',
+    password: '',
   });
+  loginForm = form(
+    this.loginModel,
+    (schemaPath) => {
+      required(schemaPath.email, { message: 'Email is required' });
+      minLength(schemaPath.email, 3, { message: 'Email must be at least 3 characters long' });
+      required(schemaPath.password, { message: 'Password is required' });
+      validate(schemaPath.password, (value) => {
+        const val = value.value();
+        if (val.length < 5)
+          return { kind: 'checkPassword', message: 'Password must be at least 5 characters long' };
+        return null;
+      });
+    },
+    {
+      submission: {
+        action: async () => this.login(),
+      },
+    },
+  );
 
-  login() {
-    console.log('submit', this.loginForm.value);
-    const { username, password } = this.loginForm.getRawValue();
-    const res = this.authentService.authentUser(username, password);
-    console.log('authent.authentUser', res);
-    console.log(this.loginForm.value);
+  async login() {
+    const { email, password } = this.loginModel();
+    try {
+      await firstValueFrom(this.authentService.authentUser(email, password));
+    } catch {
+      return { kind: 'credentials', message: 'Wrong e-mail or password.' };
+    }
+    await this.router.navigateByUrl('/home');
+    return;
   }
 }

@@ -1,9 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Login } from './login';
 import { Authentication } from './authentication';
+import { provideRouter } from '@angular/router';
+import { Home } from '../home/home';
+import { of } from 'rxjs';
 
 const authentication = {
   authentUser: vi.fn(),
+  disconnect: vi.fn(),
 };
 
 describe('Login', () => {
@@ -19,6 +23,12 @@ describe('Login', () => {
     await TestBed.configureTestingModule({
       imports: [Login],
       providers: [
+        provideRouter([
+          {
+            path: 'home',
+            component: Home,
+          },
+        ]),
         {
           provide: Authentication,
           useValue: authentication,
@@ -32,7 +42,7 @@ describe('Login', () => {
 
     // getting the elements
     buttonElement = fixture.nativeElement.querySelector('button');
-    loginElement = fixture.nativeElement.querySelector('input#login');
+    loginElement = fixture.nativeElement.querySelector('input#username');
     passwordElement = fixture.nativeElement.querySelector('input#password');
   });
 
@@ -63,7 +73,7 @@ describe('Login', () => {
   });
 
   it('calls the service with the form values', async () => {
-    authentication.authentUser.mockReturnValue({});
+    authentication.authentUser.mockReturnValue(of({}));
     await updateForm('me@example.org', 'secret');
     buttonElement.click();
     expect(authentication.authentUser).toHaveBeenCalledWith('me@example.org', 'secret');
